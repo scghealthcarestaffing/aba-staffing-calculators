@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABA Staffing Calculators: Lost Revenue, Direct-Hire Fees and Contract Rates | SCG Healthcare Staffing</title>
+<meta name="description" content="Free calculators for ABA and healthcare practices: estimate revenue lost to unfilled BCBA and RBT positions, direct-hire placement fees and contract staffing bill rates.">
+<link rel="canonical" href="https://scghealthcarestaffing.com/cost-of-unfilled-aba-positions">
+<style>
+:root{--t9:#10302f;--t8:#143b3a;--t7:#0f5f5c;--t6:#137370;--g5:#3f9a6b;--g1:#e4f1ea;--m5:#f3f6f4;--ln:#dde6e2;--ink:#13201f;--mu:#55635f;--gold:#c9a961}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fbfaf7;line-height:1.55}
+a{color:var(--t7)}
+header{background:var(--t9);color:#fff;padding:20px 20px 28px}
+.wrap{max-width:980px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top img{height:44px;width:auto;background:#fff;border-radius:10px;padding:4px 8px}
+.top a.cta{color:#fff;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 16px;font-size:14px}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.15;margin:26px 0 10px;letter-spacing:-.01em}
+header p{color:#d6e6e0;max-width:680px;margin:0}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:-18px auto 0;padding:0 20px;max-width:980px}
+nav.tabs button{font:inherit;font-weight:600;font-size:15px;border:1px solid var(--ln);background:#fff;color:var(--t8);padding:10px 16px;border-radius:999px;cursor:pointer;box-shadow:0 2px 8px rgba(16,48,47,.06)}
+nav.tabs button[aria-selected=true]{background:var(--t7);color:#fff;border-color:var(--t7)}
+main{padding:28px 20px 40px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.card[hidden]{display:none}
+h2{font-size:22px;margin:0 0 6px;color:var(--t9)}
+.lead{color:var(--mu);margin:0 0 16px;font-size:15px}
+label{display:block;margin:0 0 14px;font-size:14px;font-weight:600;color:var(--t8)}
+label em{font-weight:400;color:var(--mu);font-style:normal}
+input,select{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=range]{padding:0;border:0;accent-color:var(--t7)}
+.res{background:var(--m5);border-radius:14px;padding:18px;align-self:start}
+.res dl{margin:0}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.res div:last-child{border-bottom:0}
+.res dt{color:var(--mu);font-size:14px}
+.res dd{margin:0;font-weight:700;color:var(--t9);text-align:right}
+.res .big dd{font-size:22px;color:var(--t7)}
+.note{font-size:13px;color:var(--mu);margin:14px 0 0}
+.btn{display:inline-block;margin-top:16px;background:var(--t7);color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:999px}
+.btn.alt{background:#fff;color:var(--t7);border:1px solid var(--t7);margin-left:6px}
+.band{margin-top:28px;background:var(--g1);border-radius:18px;padding:22px 24px}
+.band h3{margin:0 0 6px;color:var(--t9)}
+footer{border-top:1px solid var(--ln);padding:22px 20px;font-size:13px;color:var(--mu)}
+@media (max-width:720px){.card{grid-template-columns:minmax(0,1fr);padding:18px}.btn.alt{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a href="https://scghealthcarestaffing.com/?utm_source=github&utm_medium=referral&utm_campaign=aba-staffing-calculators&utm_content=logo"><img src="https://scghealthcarestaffing.com/storage/scg-logo-transparent.png" alt="SCG Healthcare Staffing Solutions"></a>
+      <a class="cta" href="https://scghealthcarestaffing.com/become-a-client?utm_source=github&utm_medium=referral&utm_campaign=aba-staffing-calculators&utm_content=header#inquiry">Request staffing support</a>
+    </div>
+    <h1>ABA and healthcare staffing calculators</h1>
+    <p>Estimate what an open position costs your practice, and compare typical market costs of direct-hire and contract staffing. Free, open source and private: nothing you type leaves your browser.</p>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Calculators">
+  <button role="tab" aria-selected="true" aria-controls="lost" id="t-lost">Lost revenue</button>
+  <button role="tab" aria-selected="false" aria-controls="direct" id="t-direct">Direct-hire fee</button>
+  <button role="tab" aria-selected="false" aria-controls="contract" id="t-contract">Contract bill rate</button>
+</nav>
+
+<main class="wrap">
+  <section class="card" id="lost" role="tabpanel" aria-labelledby="t-lost">
+    <form onsubmit="return false">
+      <h2>Cost of unfilled ABA positions</h2>
+      <p class="lead">How much billable revenue goes unrealized while a BCBA, RBT or other clinician role stays open.</p>
+      <label>Position type<select name="ptype"><option>BCBA</option><option selected>RBT</option><option>Other clinician</option></select></label>
+      <label>Number of vacant positions<input type="number" name="n" min="1" step="1" value="1"></label>
+      <label>Reimbursement rate per billable hour ($)<input type="number" name="rate" min="0" step="any" placeholder="your average rate"></label>
+      <label>Expected weekly billable hours per position<input type="number" name="hours" min="0" step="any" value="25"></label>
+      <label>Weeks the position stays vacant<input type="number" name="weeks" min="0" step="any" value="8"></label>
+      <label>Expected collection rate: <output name="crv">95%</output><input type="range" name="cr" min="0" max="100" step="1" value="95"></label>
+      <label>Clinician compensation per hour ($) <em>optional</em><input type="number" name="comp" min="0" step="any" placeholder="leave blank to skip"></label>
+      <label>Other variable employment costs (% of compensation) <em>optional</em><input type="number" name="other" min="0" step="any" placeholder="e.g. 20"></label>
+    </form>
+    <div class="res" aria-live="polite">
+      <dl>
+        <div><dt>Potential gross revenue</dt><dd data-o="gross">—</dd></div>
+        <div class="big"><dt>Estimated collectible revenue</dt><dd data-o="coll">—</dd></div>
+        <div><dt>Estimated contribution margin lost</dt><dd data-o="margin">Add compensation</dd></div>
+        <div><dt>Weekly impact</dt><dd data-o="week">—</dd></div>
+        <div><dt>Monthly impact</dt><dd data-o="month">—</dd></div>
+      </dl>
+      <p class="note">Hypothetical estimates based only on the numbers you enter. They are not guaranteed revenue or profit, and they do not account for payer authorizations, cancellations, caseload ramp-up or other operating factors.</p>
+      <a class="btn" href="https://scghealthcarestaffing.com/become-a-client?utm_source=github&utm_medium=referral&utm_campaign=aba-staffing-calculators&utm_content=calc-lost#inquiry">Request staffing support</a>
+    </div>
+  </section>
+
+  <section class="card" id="direct" role="tabpanel" aria-labelledby="t-direct" hidden>
+    <form onsubmit="return false">
+      <h2>Direct-hire market fee estimator</h2>
+      <p class="lead">Direct-hire fees are commonly 15% to 30% of first-year base salary. Use the slider to see the range for your role.</p>
+      <label>Annual base salary ($)<input type="number" name="salary" min="0" step="1000" value="90000"></label>
+      <label>Typical market fee: <output name="feev">20%</output><input type="range" name="fee" min="15" max="30" step="1" value="20"></label>
+      <label>Number of positions<input type="number" name="positions" min="1" step="1" value="1"></label>
+    </form>
+    <div class="res" aria-live="polite">
+      <dl>
+        <div class="big"><dt>Estimated fee per hire</dt><dd data-o="per">—</dd></div>
+        <div><dt>Total for all positions</dt><dd data-o="total">—</dd></div>
+      </dl>
+      <p class="note">General US market range from published staffing industry sources, not SCG pricing. See <a href="docs/METHODOLOGY.md">methodology and sources</a>.</p>
+      <a class="btn" href="https://scghealthcarestaffing.com/become-a-client?utm_source=github&utm_medium=referral&utm_campaign=aba-staffing-calculators&utm_content=calc-direct#inquiry">Request a quote for your roles</a>
+    </div>
+  </section>
+
+  <section class="card" id="contract" role="tabpanel" aria-labelledby="t-contract" hidden>
+    <form onsubmit="return false">
+      <h2>Contract staffing market cost estimator</h2>
+      <p class="lead">Contract bill rates are usually the clinician's pay plus a markup, often in a range of roughly 20% to 75%.</p>
+      <label>Clinician hourly pay ($)<input type="number" name="pay" min="0" step="any" value="50"></label>
+      <label>Typical market markup: <output name="mkv">40%</output><input type="range" name="markup" min="20" max="80" step="1" value="40"></label>
+      <label>Weekly hours<input type="number" name="hours" min="0" step="any" value="40"></label>
+      <label>Number of contract weeks<input type="number" name="weeks" min="0" step="any" value="13"></label>
+    </form>
+    <div class="res" aria-live="polite">
+      <dl>
+        <div class="big"><dt>Estimated bill rate</dt><dd data-o="bill">—</dd></div>
+        <div><dt>Weekly cost</dt><dd data-o="week">—</dd></div>
+        <div><dt>Total for the contract</dt><dd data-o="total">—</dd></div>
+      </dl>
+      <p class="note">General US market range, not SCG pricing. Actual rates depend on role, location, shift and agreement terms.</p>
+      <a class="btn" href="https://scghealthcarestaffing.com/become-a-client?utm_source=github&utm_medium=referral&utm_campaign=aba-staffing-calculators&utm_content=calc-contract#inquiry">Request a quote for your roles</a>
+    </div>
+  </section>
+
+  <div class="band">
+    <h3>Need to fill the role, not just price it?</h3>
+    <p>SCG Healthcare Staffing Solutions recruits BCBAs, RBTs, speech-language pathologists, occupational therapists, nurses and allied health professionals nationwide.</p>
+    <a class="btn" href="https://calendly.com/scghealthcarestaffing/30min?utm_source=github&utm_medium=referral&utm_campaign=aba-staffing-calculators&utm_content=calc-band">Book a 30-minute discovery call</a>
+    <a class="btn alt" href="https://scghealthcarestaffing.com/aba-recruitment?utm_source=github&utm_medium=referral&utm_campaign=aba-staffing-calculators&utm_content=calc-band">ABA recruitment</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    © S.C. Group LLC (SCG Healthcare Staffing Solutions). Calculator code: MIT License. Text: CC BY 4.0.
+    Source: <a href="https://github.com/scghealthcarestaffing/aba-staffing-calculators">github.com/scghealthcarestaffing/aba-staffing-calculators</a> ·
+    <a href="https://scghealthcarestaffing.com/healthcare-staffing-costs?utm_source=github&utm_medium=referral&utm_campaign=aba-staffing-calculators&utm_content=footer">Healthcare staffing costs guide</a>
+  </div>
+</footer>
+
+<script src="calculators.js"></script>
+<script>
+(function(){
+  var usd0=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  var usd2=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
+  function val(f,k){var x=parseFloat(f.elements[k].value);return isFinite(x)&&x>=0?x:NaN}
+  function o(s,k,t){s.querySelector('[data-o='+k+']').textContent=t}
+  var tabs=document.querySelectorAll('[role=tab]');
+  tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})})});
+
+  var L=document.getElementById('lost'),lf=L.querySelector('form');
+  function runL(){
+    var cr=val(lf,'cr');lf.elements.crv.value=Math.round(cr)+'%';
+    var i={positions:val(lf,'n'),ratePerHour:val(lf,'rate'),weeklyHours:val(lf,'hours'),weeksVacant:val(lf,'weeks'),collectionRate:cr/100,compPerHour:val(lf,'comp'),otherCostPct:val(lf,'other')};
+    if(!(i.positions>0&&i.ratePerHour>0&&i.weeklyHours>0&&i.weeksVacant>0)){['gross','coll','week','month'].forEach(function(k){o(L,k,'—')});o(L,'margin','Add compensation');return}
+    var r=SCGCalc.lostRevenue(i);
+    o(L,'gross',usd0.format(r.grossRevenue));o(L,'coll',usd0.format(r.collectibleRevenue));
+    if(r.contributionMargin!==null){o(L,'margin',usd0.format(r.contributionMargin));o(L,'week',usd2.format(r.weeklyRevenue)+' revenue · '+usd2.format(r.weeklyMargin)+' margin');o(L,'month',usd0.format(r.monthlyRevenue)+' revenue · '+usd0.format(r.monthlyMargin)+' margin')}
+    else{o(L,'margin','Add compensation');o(L,'week',usd2.format(r.weeklyRevenue));o(L,'month',usd0.format(r.monthlyRevenue))}
+  }
+  lf.addEventListener('input',runL);runL();
+
+  var D=document.getElementById('direct'),df=D.querySelector('form');
+  function runD(){var f=val(df,'fee');df.elements.feev.value=f+'%';var r=SCGCalc.directHireFee({salary:val(df,'salary')||0,feePct:f,positions:val(df,'positions')||1});o(D,'per',usd0.format(r.feePerHire));o(D,'total',usd0.format(r.totalFees)+(r.positions>1?' ('+r.positions+' positions)':''))}
+  df.addEventListener('input',runD);runD();
+
+  var C=document.getElementById('contract'),cf=C.querySelector('form');
+  function runC(){var m=val(cf,'markup');cf.elements.mkv.value=m+'%';var r=SCGCalc.contractCost({payRate:val(cf,'pay')||0,markupPct:m,weeklyHours:val(cf,'hours')||0,weeks:val(cf,'weeks')||0});o(C,'bill',usd2.format(r.billRate)+'/hr');o(C,'week',usd0.format(r.weeklyCost));o(C,'total',usd0.format(r.totalCost))}
+  cf.addEventListener('input',runC);runC();
+})();
+</script>
+</body>
+</html>
