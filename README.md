@@ -6,6 +6,8 @@
 
 **Free calculators for ABA and behavioral health practices:** estimate the revenue lost to unfilled BCBA and RBT positions, and compare typical market costs of direct-hire placement and contract staffing.
 
+<sub>**Published:** December 21, 2026 · **Last reviewed:** December 21, 2026 · **Next review:** January 2027 · Maintained by SCG Healthcare Staffing Solutions</sub>
+
 [**▶ Open the web calculators**](https://scghealthcarestaffing.github.io/aba-staffing-calculators/) · [Download the Excel workbook](spreadsheets/scg-aba-staffing-calculators.xlsx) · [Methodology and sources](docs/METHODOLOGY.md)
 
 Built and maintained by [SCG Healthcare Staffing Solutions](https://scghealthcarestaffing.com/?utm_source=github&utm_medium=referral&utm_campaign=aba-staffing-calculators&utm_content=intro), a nationwide healthcare, ABA and behavioral health recruitment and workforce solutions agency.
@@ -22,7 +24,7 @@ Built and maintained by [SCG Healthcare Staffing Solutions](https://scghealthcar
 
 Each calculator comes in three formats:
 
-1. **Web**: [`index.html`](index.html), a single page with no tracking or data collection. Nothing you type leaves your browser.
+1. **Web**: [`index.html`](index.html), a single page. The numbers you type stay in your browser; anonymous calculator-use events are counted with Google Analytics.
 2. **Excel**: [`spreadsheets/scg-aba-staffing-calculators.xlsx`](spreadsheets/scg-aba-staffing-calculators.xlsx), with editable inputs and live formulas. Opens in Excel, Google Sheets, Numbers and LibreOffice.
 3. **JavaScript**: [`calculators.js`](calculators.js), dependency-free functions you can drop into your own intranet or dashboard.
 
@@ -34,6 +36,7 @@ lostRevenue({ positions: 1, ratePerHour: 50, weeklyHours: 25, weeksVacant: 8, co
 
 ## Important
 
+- These resources are provided for **educational and planning purposes only**. They are not legal, tax, billing, coding, credentialing or regulatory advice, and they do not create a client relationship with SCG. Calculator results are hypothetical estimates.
 - All results are **hypothetical estimates**, not guaranteed revenue, profit or pricing.
 - The fee and markup ranges are **general US market ranges** from published staffing industry sources. They are not SCG Healthcare Staffing Solutions' rates. See [methodology and sources](docs/METHODOLOGY.md).
 - The lost-revenue model does not account for authorization limits, cancellations, caseload ramp-up or fixed overhead. Use your own historical data wherever possible.
@@ -61,6 +64,14 @@ SCG recruits BCBAs, RBTs, BCaBAs, QSPs, clinical directors, speech-language path
 ## Contributing
 
 Found a bug or have an idea for another calculator? [Open an issue](../../issues). Please do not include patient, client or employee information in issues.
+
+## About SCG Healthcare Staffing Solutions
+
+**SCG Healthcare Staffing Solutions** is a nationwide healthcare staffing, recruitment and workforce solutions agency specializing in behavioral health, ABA, nursing, allied health and healthcare technology. We provide permanent placement, temporary and contract staffing, temp-to-hire, payroll administration and customized workforce solutions to employers across the United States, along with clinical, workforce and technology consulting for practices that are starting, growing or improving.
+
+**SCG service for this resource:** [ABA recruitment](https://scghealthcarestaffing.com/aba-recruitment?utm_source=github&utm_medium=referral&utm_campaign=aba-staffing-calculators&utm_content=service): we recruit BCBAs, RBTs, BCaBAs, QSPs and clinical directors nationwide, by direct hire, contract or temp-to-hire.
+
+[All free resources](https://scghealthcarestaffing.com/free-resources?utm_source=github&utm_medium=referral&utm_campaign=aba-staffing-calculators&utm_content=about) · [Website](https://scghealthcarestaffing.com/?utm_source=github&utm_medium=referral&utm_campaign=aba-staffing-calculators&utm_content=about) · [Send a hiring request](https://scghealthcarestaffing.com/become-a-client?utm_source=github&utm_medium=referral&utm_campaign=aba-staffing-calculators&utm_content=about#inquiry) · [Book a 30-minute discovery call](https://calendly.com/scghealthcarestaffing/30min?utm_source=github&utm_medium=referral&utm_campaign=aba-staffing-calculators&utm_content=about)
 
 ## License
 

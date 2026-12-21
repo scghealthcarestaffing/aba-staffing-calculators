@@ -45,6 +45,8 @@ input[type=range]{padding:0;border:0;accent-color:var(--t7)}
 footer{border-top:1px solid var(--ln);padding:22px 20px;font-size:13px;color:var(--mu)}
 @media (max-width:720px){.card{grid-template-columns:minmax(0,1fr);padding:18px}.btn.alt{margin-left:0}}
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P9BQ1265YF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-P9BQ1265YF',{linker:{domains:['scghealthcarestaffing.com','scghealthcarestaffing.github.io']}});</script>
 </head>
 <body>
 <header>
@@ -54,7 +56,7 @@ footer{border-top:1px solid var(--ln);padding:22px 20px;font-size:13px;color:var
       <a class="cta" href="https://scghealthcarestaffing.com/become-a-client?utm_source=github&utm_medium=referral&utm_campaign=aba-staffing-calculators&utm_content=header#inquiry">Request staffing support</a>
     </div>
     <h1>ABA and healthcare staffing calculators</h1>
-    <p>Estimate what an open position costs your practice, and compare typical market costs of direct-hire and contract staffing. Free, open source and private: nothing you type leaves your browser.</p>
+    <p>Estimate what an open position costs your practice, and compare typical market costs of direct-hire and contract staffing. Free and open source. The numbers you type stay in your browser; we only count anonymous calculator use with Google Analytics.</p>
   </div>
 </header>
 
@@ -155,6 +157,8 @@ footer{border-top:1px solid var(--ln);padding:22px 20px;font-size:13px;color:var
   var tabs=document.querySelectorAll('[role=tab]');
   tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})})});
 
+  var used={};function track(n){if(used[n])return;used[n]=1;if(window.gtag)gtag('event','calculator_use',{calculator:n,calc_location:'github_pages'})}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.gtag)return;var h=a.href;if(h.indexOf('calendly.com')>-1)gtag('event','discovery_call_click',{link_url:h,source_page:'github_calculator'});else if(h.indexOf('/become-a-client')>-1)gtag('event','hiring_request_click',{link_url:h,source_page:'github_calculator'});else if(h.indexOf('scghealthcarestaffing.com')>-1)gtag('event','resource_cta_click',{link_url:h});});
   var L=document.getElementById('lost'),lf=L.querySelector('form');
   function runL(){
     var cr=val(lf,'cr');lf.elements.crv.value=Math.round(cr)+'%';
@@ -165,15 +169,15 @@ footer{border-top:1px solid var(--ln);padding:22px 20px;font-size:13px;color:var
     if(r.contributionMargin!==null){o(L,'margin',usd0.format(r.contributionMargin));o(L,'week',usd2.format(r.weeklyRevenue)+' revenue · '+usd2.format(r.weeklyMargin)+' margin');o(L,'month',usd0.format(r.monthlyRevenue)+' revenue · '+usd0.format(r.monthlyMargin)+' margin')}
     else{o(L,'margin','Add compensation');o(L,'week',usd2.format(r.weeklyRevenue));o(L,'month',usd0.format(r.monthlyRevenue))}
   }
-  lf.addEventListener('input',runL);runL();
+  lf.addEventListener('input',function(){track('lost_revenue');runL()});runL();
 
   var D=document.getElementById('direct'),df=D.querySelector('form');
   function runD(){var f=val(df,'fee');df.elements.feev.value=f+'%';var r=SCGCalc.directHireFee({salary:val(df,'salary')||0,feePct:f,positions:val(df,'positions')||1});o(D,'per',usd0.format(r.feePerHire));o(D,'total',usd0.format(r.totalFees)+(r.positions>1?' ('+r.positions+' positions)':''))}
-  df.addEventListener('input',runD);runD();
+  df.addEventListener('input',function(){track('direct_hire_fee');runD()});runD();
 
   var C=document.getElementById('contract'),cf=C.querySelector('form');
   function runC(){var m=val(cf,'markup');cf.elements.mkv.value=m+'%';var r=SCGCalc.contractCost({payRate:val(cf,'pay')||0,markupPct:m,weeklyHours:val(cf,'hours')||0,weeks:val(cf,'weeks')||0});o(C,'bill',usd2.format(r.billRate)+'/hr');o(C,'week',usd0.format(r.weeklyCost));o(C,'total',usd0.format(r.totalCost))}
-  cf.addEventListener('input',runC);runC();
+  cf.addEventListener('input',function(){track('contract_cost');runC()});runC();
 })();
 </script>
 </body>
