@@ -1,0 +1,8 @@
+# Never commit completed templates that contain staff, client or patient information
+*-completed.*
+*-filled.*
+private/
+*.env
+.env*
+.DS_Store
+~$*
